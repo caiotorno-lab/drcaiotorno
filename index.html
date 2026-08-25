@@ -1417,6 +1417,7 @@
       <li><a href="#especialidades">Especialidades</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#localizacao">Contato</a></li>
+      <li><a href="/preoperatorio">Pré-Operatório</a></li>
       <li><a href="https://wa.me/5521994140320?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Caio%20Torno." class="nav-cta" target="_blank" rel="noopener">Agendar</a></li>
     </ul>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -1969,6 +1970,7 @@
           <li><a href="#especialidades">Especialidades</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#localizacao">Contato</a></li>
+          <li><a href="/preoperatorio">Pré-Operatório</a></li>
         </ul>
       </div>
       
@@ -2028,27 +2030,6 @@
       }
     });
   }, { threshold: 0.1 });
-  
-
-        // Scroll suave até a lista
-        document.getElementById('avaliacao-lista').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        feedback.textContent = 'Obrigado pelo feedback! Sua avaliação foi registrada e nos ajuda a melhorar continuamente.';
-        feedback.className = 'form-feedback filtered';
-      }
-
-      // Limpar formulário
-      document.getElementById('av-nome').value = '';
-      document.getElementById('av-comentario').value = '';
-      notaSelecionada = 0;
-      starBtns.forEach(b => { b.classList.remove('active'); b.classList.remove('hover'); });
-      document.getElementById('star-hint').textContent = 'Clique para avaliar';
-    }, 600);
-  }
-
-  // Carregar avaliações ao iniciar
-  renderizarAvaliacoes();
-
 
   document.querySelectorAll('.esp-card, .porque-item, .depo-card').forEach(el => {
     el.style.opacity = '0';
