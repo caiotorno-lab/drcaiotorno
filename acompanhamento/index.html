@@ -50,16 +50,16 @@ a{color:inherit}
 .year-h h2{font-size:1.6rem;color:var(--cream)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:rgba(250,247,242,.7);align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;position:relative}
+.months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;position:relative}
 .m{display:flex;flex-direction:column;align-items:center;gap:8px}
-.m b{font-weight:500;font-size:13px;color:rgba(250,247,242,.55)}
-.dot{width:100%;height:58px;border-radius:4px;background:rgba(250,247,242,.05);display:flex;align-items:center;justify-content:center}
+.m b{font-weight:500;font-size:13px;color:rgba(250,247,242,.55);text-align:center;line-height:1.2}
+.dot{width:100%;height:58px;border-radius:4px;background:rgba(250,247,242,.05);display:flex;align-items:center;justify-content:center;gap:6px}
 .dot i{width:26px;height:26px;border-radius:50%;display:block}
 .p{background:var(--gold)}
 .t{border:2px solid var(--gold);background:transparent}
 .r{background:var(--cream);border-radius:3px!important;width:22px!important;height:28px!important}
 .m small{font-size:12px;color:rgba(250,247,242,.75);text-align:center;line-height:1.3;min-height:2.6em}
-.channel{margin-top:14px;height:30px;border-radius:15px;background:linear-gradient(90deg,rgba(201,168,120,.35),rgba(201,168,120,.15));display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--cream)}
+.channel{margin-top:14px;min-height:30px;padding-block:6px!important;border-radius:15px;background:linear-gradient(90deg,rgba(201,168,120,.35),rgba(201,168,120,.15));display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--cream)}
 .lgP{background:var(--gold)}.lgT{border:2px solid var(--gold)}.lgR{background:var(--cream);border-radius:2px!important}
 /* sections */
 .sec{padding-block:clamp(48px,7vw,80px)}
@@ -100,12 +100,12 @@ details p{color:var(--mid);font-size:15px;margin-top:8px;max-width:46em}
 footer{background:#1d060c;color:rgba(250,247,242,.55);font-size:13px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 footer a{color:var(--gold)}
 @media(max-width:860px){.top{grid-template-columns:1fr;gap:28px}.side{border-left:0;padding-left:0;border-top:1px solid rgba(201,168,120,.3);padding-top:22px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.plans,.two{grid-template-columns:1fr}.two{gap:28px}.steps{grid-template-columns:1fr}
-.months{grid-template-columns:1fr;gap:0}
-.m{flex-direction:row;gap:12px;padding:6px 0;border-bottom:1px solid rgba(201,168,120,.12)}
-.m b{width:34px;text-align:left}.dot{width:44px;height:36px;flex:none}.dot i{width:20px;height:20px}
-.m small{text-align:left;min-height:0}
+@media(max-width:900px){.months{grid-template-columns:1fr;gap:0}
+.m{display:grid;grid-template-columns:72px 64px minmax(0,1fr);align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid rgba(201,168,120,.12)}
+.m b{text-align:left}.dot{width:64px;height:36px}.dot i{width:20px;height:20px}
+.m small{text-align:left;min-height:0;font-size:14px}
 .m.empty{display:none}}
+@media(max-width:640px){.plans,.two{grid-template-columns:1fr}.two{gap:28px}.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -144,7 +144,7 @@ footer a{color:var(--gold)}
 <ul>
 <li>Consulta inicial completa, com eletrocardiograma e estratificação do risco cardiovascular</li>
 <li>Plano de cuidado escrito: metas, medicações, exames e rastreios do ano</li>
-<li>3 consultas presenciais e 3 teleconsultas ao longo de 12 meses</li>
+<li>3 consultas presenciais e 3 teleconsultas em 12 meses, mais próximas no início, quando o tratamento é ajustado</li>
 <li>Revisão dos exames sempre que você enviar, com retorno por escrito</li>
 <li>Canal direto com o consultório em dias úteis para dúvidas não urgentes</li>
 <li>Relatório anual consolidado da sua saúde</li>
@@ -199,7 +199,7 @@ footer a{color:var(--gold)}
 <li>Exames laboratoriais e outros exames cardiológicos (ecocardiograma, Holter, MAPA, teste ergométrico), feitos em laboratório ou clínica de sua escolha</li>
 <li>Procedimentos, cirurgias e internações</li>
 <li>Atendimento de urgência ou emergência</li>
-<li>Consultas além das previstas, cobradas à parte</li>
+<li>Consultas além das previstas, cobradas à parte, com condição especial para participantes</li>
 </ul></div>
 </div>
 <p class="alert"><strong>Em caso de dor no peito, falta de ar súbita, desmaio ou palpitação forte, procure imediatamente um pronto-socorro ou ligue 192 (SAMU).</strong> O canal direto é para dúvidas do dia a dia, não para emergências.</p>
@@ -229,9 +229,9 @@ footer a{color:var(--gold)}
 
 <script>
 {
-const ms=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const plan={0:['p','Consulta inicial e plano'],2:['t','Revisão de exames'],4:['p','Reavaliação'],6:['t','Ajustes do plano'],8:['p','Reavaliação'],10:['t','Exames do ano'],11:['r','Relatório anual']};
-document.getElementById('months').innerHTML=ms.map((m,i)=>{const e=plan[i];return `<div class="m${e?'':' empty'}"><b>${m}</b><div class="dot">${e?`<i class="${e[0]}"></i>`:''}</div><small>${e?e[1]:''}</small></div>`}).join('');
+const ms=['Início','1º mês','2º','3º mês','4º','5º','6º mês','7º','8º','9º mês','10º','11º','12º mês'];
+const plan={0:[['p'],'Avaliação completa, ECG e plano'],1:[['t'],'Resultados e ajuste das medicações'],3:[['p'],'Metas atingidas?'],6:[['t'],'Manutenção e exames de controle'],9:[['p'],'Reavaliação'],12:[['t','r'],'Fechamento e relatório anual']};
+document.getElementById('months').innerHTML=ms.map((m,i)=>{const e=plan[i];return `<div class="m${e?'':' empty'}"><b>${m}</b><div class="dot">${e?e[0].map(c=>`<i class="${c}"></i>`).join(''):''}</div><small>${e?e[1]:''}</small></div>`}).join('');
 document.querySelectorAll('.wa').forEach(b=>b.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','whatsapp_click',{event_category:'acompanhamento',event_label:b.id,value:1})}));
 }
 </script>
