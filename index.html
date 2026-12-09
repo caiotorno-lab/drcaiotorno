@@ -168,7 +168,7 @@
   
   .nav-links {
     display: flex;
-    gap: 40px;
+    gap: clamp(18px, 2.4vw, 40px);
     list-style: none;
     align-items: center;
   }
@@ -182,6 +182,7 @@
     font-weight: 400;
     transition: color 0.3s;
     position: relative;
+    white-space: nowrap;
   }
   
   .nav-links a:hover { color: var(--color-wine); }
@@ -1297,6 +1298,24 @@
     .clinica-highlight { grid-template-columns: 1fr; gap: 24px; padding: 40px; text-align: left; }
   }
   
+  @media (max-width: 1180px) {
+    .nav-links {
+      position: fixed;
+      top: 92px;
+      left: 0;
+      right: 0;
+      background: var(--color-bg);
+      flex-direction: column;
+      padding: 32px;
+      gap: 24px;
+      border-bottom: 1px solid var(--color-line);
+      transform: translateY(-150%);
+      transition: transform 0.3s;
+    }
+    .nav-links.active { transform: translateY(0); }
+    .menu-toggle { display: block; }
+  }
+
   @media (max-width: 720px) {
     .container { padding: 0 20px; }
     nav { padding: 16px 20px; }
@@ -1426,6 +1445,7 @@
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#localizacao">Contato</a></li>
       <li><a href="/preoperatorio">Pré-Operatório</a></li>
+      <li><a href="/acompanhamento">Acompanhamento</a></li>
       <li><a href="https://wa.me/5521994140320?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Caio%20Torno." class="nav-cta" target="_blank" rel="noopener">Agendar</a></li>
     </ul>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -1979,6 +1999,7 @@
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#localizacao">Contato</a></li>
           <li><a href="/preoperatorio">Pré-Operatório</a></li>
+          <li><a href="/acompanhamento">Programa de Acompanhamento</a></li>
         </ul>
       </div>
       
