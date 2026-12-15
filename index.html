@@ -32,20 +32,123 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Physician",
-  "name": "Dr. Caio Silva Azevedo Torno",
-  "medicalSpecialty": "Cardiology",
-  "telephone": "+5521994140320",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Av. das Américas, 500, Bloco 20, Sala 206",
-    "addressLocality": "Rio de Janeiro",
-    "addressRegion": "RJ",
-    "addressCountry": "BR"
-  },
-  "url": "https://www.drcaiotorno.com.br/",
-  "sameAs": [
-    "https://instagram.com/drcaiotorno"
+  "@graph": [
+    {
+      "@type": "Physician",
+      "@id": "https://www.drcaiotorno.com.br/#consultorio",
+      "name": "Dr. Caio Torno — Cardiologia e Clínica Médica",
+      "url": "https://www.drcaiotorno.com.br/",
+      "image": "https://www.drcaiotorno.com.br/img/dr-caio-torno.jpg",
+      "telephone": "+5521994140320",
+      "medicalSpecialty": "https://schema.org/Cardiovascular",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. das Américas, 500, Bloco 20, Sala 206 — Barra da Tijuca",
+        "addressLocality": "Rio de Janeiro",
+        "addressRegion": "RJ",
+        "postalCode": "22640-100",
+        "addressCountry": "BR"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Barra da Tijuca, Rio de Janeiro"
+      },
+      "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro, transferência bancária",
+      "currenciesAccepted": "BRL",
+      "employee": {
+        "@id": "https://www.drcaiotorno.com.br/#dr-caio-torno"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.drcaiotorno.com.br/#dr-caio-torno",
+      "name": "Dr. Caio Silva Azevedo Torno",
+      "alternateName": [
+        "Dr. Caio Torno",
+        "Caio Torno"
+      ],
+      "jobTitle": "Médico cardiologista",
+      "url": "https://www.drcaiotorno.com.br/",
+      "image": "https://www.drcaiotorno.com.br/img/dr-caio-torno.jpg",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "CRM-RJ",
+          "value": "52.90418-0"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "RQE Cardiologia",
+          "value": "29103"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Título de Especialista em Cardiologia",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Sociedade Brasileira de Cardiologia"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Residência médica em Cardiologia",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Instituto Nacional de Cardiologia"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Residência médica em Clínica Médica",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Santa Casa de Misericórdia do Rio de Janeiro"
+          }
+        }
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Faculdade de Ciências Médicas e da Saúde de Juiz de Fora (SUPREMA)"
+      },
+      "memberOf": [
+        {
+          "@type": "Organization",
+          "name": "Sociedade Brasileira de Cardiologia (SBC)"
+        },
+        {
+          "@type": "Organization",
+          "name": "SOCERJ"
+        }
+      ],
+      "knowsAbout": [
+        "Check-up cardiológico",
+        "Avaliação de risco cirúrgico",
+        "Hipertensão arterial",
+        "Arritmias cardíacas",
+        "Doença coronariana",
+        "Insuficiência cardíaca",
+        "Cardiogeriatria"
+      ],
+      "worksFor": {
+        "@id": "https://www.drcaiotorno.com.br/#consultorio"
+      },
+      "sameAs": [
+        "https://instagram.com/drcaiotorno",
+        "https://www.avaliamed.com.br/prestador/dr-caio-silva-azevedo-torno"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.drcaiotorno.com.br/#site",
+      "url": "https://www.drcaiotorno.com.br/",
+      "name": "Dr. Caio Torno",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://www.drcaiotorno.com.br/#consultorio"
+      }
+    }
   ]
 }
 </script>
