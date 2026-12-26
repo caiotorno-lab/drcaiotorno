@@ -136,6 +136,7 @@
       },
       "sameAs": [
         "https://instagram.com/drcaiotorno",
+        "https://www.doctoralia.com.br/perfil/caio-torno",
         "https://www.avaliamed.com.br/prestador/dr-caio-silva-azevedo-torno"
       ]
     },
@@ -194,7 +195,7 @@
       "name": "Como faço para agendar minha consulta?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O agendamento é feito diretamente pelo WhatsApp, através dos botões disponíveis no site, por mensagem de texto ou chamada."
+        "text": "O agendamento pode ser feito online pela Doctoralia ou diretamente pelo WhatsApp, através dos botões disponíveis no site."
       }
     }
   ]
@@ -291,14 +292,15 @@
   .nav-links a:hover { color: var(--color-wine); }
   
   .nav-cta {
-    background: var(--color-wine-deep);
-    color: var(--color-bg) !important;
+    background: #00c3a5;
+    color: #06241f !important;
+    font-weight: 700;
     padding: 10px 22px;
     border-radius: 2px;
     transition: background 0.3s;
   }
   
-  .nav-cta:hover { background: var(--color-wine); }
+  .nav-cta:hover { background: #1fdcbe; }
   
   .menu-toggle {
     display: none;
@@ -513,6 +515,37 @@
   }
   
   .btn svg { width: 16px; height: 16px; }
+
+  /* Agendamento online (Doctoralia): botão de maior destaque */
+  .btn-doctoralia {
+    flex-basis: 100%;
+    justify-content: center;
+    padding: 22px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: #00c3a5;
+    color: #06241f;
+    box-shadow: 0 10px 30px rgba(0, 195, 165, 0.4);
+    animation: doctoraliaPulse 2.4s ease-out 1.5s 4;
+  }
+
+  .btn-doctoralia:hover {
+    background: #1fdcbe;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(0, 195, 165, 0.55);
+  }
+
+  .btn.btn-doctoralia svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  @keyframes doctoraliaPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 195, 165, 0.65); }
+    70%, 100% { box-shadow: 0 0 0 20px rgba(0, 195, 165, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-doctoralia { animation: none; }
+  }
   
   /* Hero Visual */
   .hero-visual {
@@ -1235,6 +1268,11 @@
     justify-content: center;
   }
   
+  .cta-final .btn-doctoralia {
+    flex-basis: 540px;
+    margin-inline: max(0px, calc(50% - 270px));
+  }
+  
   .cta-final .btn-primary {
     background: var(--color-gold);
     color: var(--color-wine-deep);
@@ -1445,6 +1483,7 @@
     .hero-credentials { flex-wrap: wrap; gap: 20px; }
     .hero-actions { flex-direction: column; }
     .btn { justify-content: center; }
+    .hero-actions .btn-doctoralia { flex-basis: auto; margin-inline: 0; padding: 20px 16px; font-size: 14px; letter-spacing: 0.03em; }
     .esp-grid { grid-template-columns: 1fr; }
     .porque-grid { grid-template-columns: 1fr; }
     .depoimentos-grid { grid-template-columns: 1fr; }
@@ -1549,7 +1588,7 @@
       <li><a href="#localizacao">Contato</a></li>
       <li><a href="/preoperatorio">Pré-Operatório</a></li>
       <li><a href="/acompanhamento">Acompanhamento</a></li>
-      <li><a href="https://wa.me/5521994140320?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Caio%20Torno." class="nav-cta" target="_blank" rel="noopener">Agendar</a></li>
+      <li><a href="https://www.doctoralia.com.br/perfil/caio-torno" class="nav-cta" target="_blank" rel="noopener">Agendar</a></li>
     </ul>
     <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
@@ -1590,6 +1629,10 @@
         </div>
         
         <div class="hero-actions">
+          <a href="https://www.doctoralia.com.br/perfil/caio-torno" class="btn btn-doctoralia" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg>
+            Agendar pela Doctoralia
+          </a>
           <a href="https://wa.me/5521994140320?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Caio%20Torno." class="btn btn-primary" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Agendar pelo WhatsApp
@@ -1951,7 +1994,7 @@
           Como faço para agendar minha consulta?
         </summary>
         <p style="margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--color-ink-soft);">
-          O jeito mais rápido é pelo WhatsApp — clique em qualquer botão "Agendar pelo WhatsApp" no site. Você pode enviar uma mensagem de texto ou fazer uma chamada direta para combinar o melhor horário.
+          Você pode agendar online pela <a href="https://www.doctoralia.com.br/perfil/caio-torno" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Doctoralia</a> ou pelo WhatsApp, clicando em qualquer botão "Agendar pelo WhatsApp" no site. No WhatsApp, você pode enviar uma mensagem de texto ou fazer uma chamada direta para combinar o melhor horário.
         </p>
       </details>
  
@@ -2054,6 +2097,10 @@
     <h2>Cuide do seu coração com <em>quem se importa</em>.</h2>
     <p>Agende sua consulta e dê o primeiro passo para uma vida mais saudável. Atendimento personalizado, ambiente acolhedor e tratamentos baseados nas mais recentes evidências científicas.</p>
     <div class="hero-actions">
+      <a href="https://www.doctoralia.com.br/perfil/caio-torno" class="btn btn-doctoralia" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 10h18M8 2.5v4M16 2.5v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg>
+        Agendar pela Doctoralia
+      </a>
       <a href="https://wa.me/5521994140320?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Caio%20Torno." class="btn btn-primary" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Agendar pelo WhatsApp
@@ -2110,6 +2157,7 @@
         <h4>Contato</h4>
         <ul>
           <li><a href="tel:+5521994140320">(21) 99414-0320</a></li>
+          <li><a href="https://www.doctoralia.com.br/perfil/caio-torno" target="_blank" rel="noopener">Agendar pela Doctoralia</a></li>
           <li><a href="https://wa.me/5521994140320" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://instagram.com/drcaiotorno" target="_blank" rel="noopener">@drcaiotorno</a></li>
         </ul>
@@ -2172,6 +2220,16 @@
 </script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href*="doctoralia.com.br"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'doctoralia_click', {
+            event_category: 'contato',
+            event_label: 'Clique na Doctoralia'
+          });
+        }
+      });
+    });
     document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
       link.addEventListener('click', function () {
         if (typeof gtag === 'function') {
